@@ -75,6 +75,30 @@ Python 的[隔离模式](https://docs.python.org/3/using/cmdline.html#cmdoption-
 
 分别查看 `scan_status` 和 `findings`。扫描完成仍可能存在缺陷。测试步骤见[本地验证指南](docs/publishing.md#verify-locally)。
 
+## 可选配置：跨项目引用知识库
+
+要在其他项目中复用已有笔记，可将下方规则追加到所用 Agent 的个人全局指令中。Codex 默认使用 `~/.codex/AGENTS.md`。如果设置了 `CODEX_HOME`，请使用该目录。目录中的非空 `AGENTS.override.md` 优先生效。详见 [Codex 官方指令指南](https://learn.chatgpt.com/docs/agent-configuration/agents-md)。
+
+**仅在本机个人配置中**将 `<VAULT_ROOT>` 替换为私人知识库的绝对路径。Agent 仍需具备该目录的读取权限。只读查阅无需安装 Skill。
+
+```markdown
+## 跨项目参考知识库
+
+本地知识库位于 `<VAULT_ROOT>`。
+
+我明确要求参考知识库，或已有资料有望实质性帮助当前任务时，可以主动只读查阅。
+典型场景包括延续已有研究、核对建模约定、参考同平台实现、复用实验工况和验证方法。
+
+1. 先读库内 `AGENTS.md` 和 `wiki/index.md`，只打开相关页面，必要时按库内规则回查原始证据。
+2. 实际采用笔记时说明出处和用途。公开交付物中不要包含私人路径或笔记内容。
+3. 当前工程的版本、参数、实现及运行状态以当前文件和实际运行证据为准。
+   如与历史记录冲突，先说明差异再判断能否复用。
+4. 知识库不可访问或未找到有用资料时，基于现有证据继续处理。若影响结论，说明限制。
+5. 任何知识库写入或维护均需另行授权，并遵循库内规则。
+```
+
+可通过[跨项目引用示例](docs/architecture.md#cross-project-reference)了解三层指令如何配合。
+
 ## 许可证
 
 本框架及全部五个 Skill 统一采用 [MIT License](LICENSE)。再分发副本或实质性部分时须保留版权和许可声明。第三方工具及依赖遵循各自的许可条款。自行添加的资料和笔记由使用者负责管理授权。

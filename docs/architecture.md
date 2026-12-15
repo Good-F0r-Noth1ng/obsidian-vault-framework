@@ -39,6 +39,18 @@ Suppose a fictional article compares two ways to estimate a tank's water level. 
 
 Use the [concept](../templates/concept.md) and [question](../templates/question.md) outlines only when a standalone explanation helps. Translate headings and custom fields as needed. Keep native `tags` and `aliases`. A paper can progress from screening through selective or complete reading on one page. For patents, distinguish versions by publication number within the same application.
 
+## Cross-project reference
+
+When an agent works in a separate repository, the vault's rules may be outside its project instruction path. The [optional global instructions](../README.md#optional-cross-project-vault-reference) give it a starting point.
+
+| Layer | Responsibility |
+| --- | --- |
+| Personal agent instructions | Identify the private vault and when a read-only lookup is useful. Keep the actual path local. |
+| Vault governance and index | Read `AGENTS.md` for evidence and permission rules, then follow `wiki/index.md` to the relevant notes. |
+| Optional skills | Apply the appropriate workflow when a task calls for import, ingest, audit or extraction. A lookup alone authorizes no changes. |
+
+For example, a previous reservoir experiment used a 100 ms sampling interval. The current project specifies 20 ms. Reuse the earlier comparison method if it still applies, identify the source note in the private response, and use 20 ms for the new plan. Check a run record before claiming the new test actually ran. Leave the vault and its log unchanged.
+
 ## Existing vaults
 
 The four folders are defaults for new vaults. Keep working routes in existing vaults. If a migration is requested, inventory files, agree on moves and check links, embeds, aliases and index coverage afterward. Never replace an existing index or log with the starter copies.

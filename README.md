@@ -75,6 +75,34 @@ Run from the repository root in PowerShell. For a private vault, point `-VaultRo
 
 Check `scan_status` and `findings` separately. A completed scan can contain defects. See [local verification](docs/publishing.md#verify-locally) for tests.
 
+## Optional cross-project vault reference
+
+To reuse notes while working in another project, append the block below to your agent's personal instructions. For Codex, the default file is `~/.codex/AGENTS.md`. If you set `CODEX_HOME`, use that directory. A nonempty `AGENTS.override.md` there takes precedence. See the [Codex instruction guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md).
+
+Replace `<VAULT_ROOT>` with the absolute path to your private vault **only in your local instructions**. The agent still needs permission to read that directory. No skill installation is required for this lookup.
+
+```markdown
+## Cross-project vault reference
+
+My knowledge vault is at `<VAULT_ROOT>`.
+
+When I ask, or when prior notes could materially help, consult the vault
+read-only. Useful cases include continuing research, checking conventions,
+comparing implementations and reusing test methods.
+
+1. Read the vault's `AGENTS.md` and `wiki/index.md` first. Follow relevant
+   entries only. Check original evidence as needed under the vault rules.
+2. If you use a note, cite it and explain what it informed. Keep private
+   paths and note content out of public deliverables.
+3. Use current project files and run evidence for versions, parameters,
+   implementation and observed behavior. Flag conflicts before reuse.
+4. If the vault is inaccessible or has no useful material, continue with
+   available evidence and explain any limits that affect the answer.
+5. Get separate authorization for any vault changes and follow its rules.
+```
+
+See [how the three instruction layers work together](docs/architecture.md#cross-project-reference) for an example.
+
 ## License
 
 The framework, including all five skills, is available under the [MIT License](LICENSE). Retain the copyright and license notice when redistributing copies or substantial portions. Third-party tools and dependencies retain their own licenses. You remain responsible for the rights to your sources and notes.
