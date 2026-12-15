@@ -1,8 +1,15 @@
 # Operating-system and editor state
 .DS_Store
 Thumbs.db
-.obsidian/workspace*.json
-.obsidian/cache/
+.obsidian/
+.codex/
+.codex-work/
+.agents/
+.env
+.env.*
+__pycache__/
+*.pyc
+.pytest_cache/
 .trash/
 
 # Temporary and local artifacts

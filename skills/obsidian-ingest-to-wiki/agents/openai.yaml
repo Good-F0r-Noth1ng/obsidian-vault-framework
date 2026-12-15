@@ -1,4 +1,4 @@
 interface:
-  display_name: "Obsidian Wiki Ingest"
-  short_description: "Create source-grounded curated notes from one source unit."
-  default_prompt: "Use $obsidian-ingest-to-wiki to plan a source-grounded wiki note."
+  display_name: "Obsidian Ingest To Wiki"
+  short_description: "Turn matched sources into grounded Wiki knowledge"
+  default_prompt: "Use $obsidian-ingest-to-wiki to plan and verify a source-grounded Wiki update using this vault's routes; default to one main note per paper and write synthesis only within an explicitly requested and confirmed scope."

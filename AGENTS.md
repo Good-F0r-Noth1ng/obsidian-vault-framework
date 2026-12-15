@@ -1,35 +1,48 @@
-# Vault Governance
+# Vault governance
 
-This repository is a generic Obsidian knowledge-vault framework. Apply local user instructions first. Treat this file as the vault-level policy and the `skills/` directory as workflow guidance.
+Apply the user's instructions and the active vault's rules. This framework contains public scaffolding. Never copy private notes or source material into a public checkout. Use [the architecture guide](docs/architecture.md) for routing and [the publication checklist](docs/publishing.md) for framework releases.
 
-## Evidence layers
+## Evidence and permissions
 
-- `raw/` stores original files. After a verified import, do not modify, rename, move, or delete them.
-- `derived/` stores rebuildable readable artifacts mapped to `raw/`. Do not create or change it during a Wiki-ingest task.
-- `wiki/` stores curated Markdown knowledge. Do not copy a full source artifact into it.
+- `raw/` holds original evidence. Copy only approved items, preserve filenames and project paths, and verify length and SHA-256. Never overwrite, move, rename or delete an existing original. On a collision, skip it and report the conflict.
+- `derived/` holds rebuildable reading aids. Match each package to one original. Preserve existing metadata. OCR, conversion, extraction, repair and import each need an explicit scope. A request to read or take notes grants none of these permissions.
+- `wiki/` holds the reader's knowledge. During ingest and maintenance, treat both source layers as read-only. Keep traceable references instead of duplicating a full source.
+- Questions, inspection and audit are read-only by default. Use `inbox/` for temporary capture and `archive/` for inactive material only if useful. Neither permits moving originals.
 
-## Change protocol
+## Route the work
 
-1. Inspect the vault rules, index, and relevant source before proposing a change.
-2. Keep source selection, content planning, and file-writing confirmation separate.
-3. Before a controlled write, show the exact files to create or modify and wait for explicit confirmation.
-4. Restrict the write to the confirmed list and verify the final scope.
-5. Update `wiki/index.md` only when navigation changes. Append to `wiki/log.md` only after a confirmed write actually succeeds.
+| Task | Skill | Permitted destination |
+| --- | --- | --- |
+| Preserve external files | `obsidian-raw-import` | Confirmed new files in `raw/` |
+| Import existing artifacts | `obsidian-derived-import` | Confirmed package in `derived/` |
+| Write or update knowledge | `obsidian-ingest-to-wiki` | Confirmed Wiki paths and attachments |
+| Inspect or repair existing knowledge | `obsidian-vault-lint` | Read-only scan, then separately confirmed repairs |
+| Inspect a Simulink model (optional) | `obsidian-simulink-extract` | Approved staging directory outside the vault |
 
-## Evidence integrity
+Check the relevant layer layout first. Read `wiki/index.md` and related pages for knowledge tasks. Imports and extraction need the index only for a routing decision. Separate cross-layer actions and rebuild the source baseline after an authorized source change. Disclose missing tools or checks.
 
-- Distinguish source facts, personal understanding, inferences, and open questions.
-- Preserve source paths or stable source identifiers for consequential claims.
-- Do not claim that a model, experiment, or procedure was executed without its recorded conditions and outputs.
-- Do not generate OCR, conversions, exports, or simulations without explicit user approval for that operation.
+## Choose the smallest useful page set
 
-## Directory guidance
+| Purpose | Default location | Rule |
+| --- | --- | --- |
+| Learn a topic | `wiki/01-learning/` | Keep concepts, methods, derivations and local questions in context. |
+| Develop a project | `wiki/02-projects/` | Maintain one main account of goals, decisions, versions and preparation. |
+| Record an execution | `wiki/02-projects/` | Require conditions and observed results or diagnostics. Record brief runs inline and longer ones once, with links. |
+| Read a paper or patent | `wiki/03-literature/` | Update one main note per paper or patent application. State versions and actual coverage. |
+| Compare sources | `wiki/04-synthesis/` | Create an independent judgment only when requested. Recheck source evidence, comparability and limits. |
 
-- Use `inbox/` for temporary capture and classify it before long-term use.
-- Keep `raw/` and `derived/` type folders mirrored when practical.
-- Use `wiki/` for knowledge that is useful beyond one source or one session; retain links to the source note rather than duplicate text.
-- Treat `archive/` as inactive material. Preserve history unless deletion is explicitly approved.
+Resolve names and aliases in the active vault, including archives. Use its declared routes when customized. Never migrate folders during ordinary ingest. Templates are optional. Leave empty sections out.
 
-## Skill routing
+## Judge the evidence
 
-Use `obsidian-raw-import` for external source imports, `obsidian-derived-import` for readable artifacts, `obsidian-ingest-to-wiki` for source-grounded notes, and `obsidian-vault-lint` for read-only health audits. Split cross-layer work into separate tasks.
+Identify each source and its inspected range. Classify the relevant reading aid as reliable, partially reliable, unreliable or absent. Use reliable sections and check the original for disputed passages, symbols, units, figures, versions and precise wording. Missing metadata alone does not establish unreliability. Pause affected claims when identification or evidence is unresolved.
+
+Distinguish reported facts, interpretation, derivation, hypotheses and local observations. Use stable identifiers and precise anchors. Keep reading progress, confidence in individual claims, mastery and execution status separate. A planned run, build, static model or external waveform cannot establish local performance. Simulation needs a separately confirmed scenario.
+
+## Control changes
+
+1. Identify sources and the requested outcome. Selecting material or a repair ID alone does not authorize writing. Route new judgments to ingest.
+2. Show exact paths, actions, source scope, evidence limits, attachments, index decision, log entry and verification plan as applicable. Obtain explicit approval. Reuse approval for an unchanged plan. Reconfirm material changes only.
+3. For Wiki changes, snapshot the protected layers, governance, directories, log and out-of-scope files using the applicable skill. Use exact file paths, no wildcards. Write only the confirmed set.
+4. Check index coverage after each successful Wiki write. Edit navigation only when coverage, names, routes or summaries change. Append to `wiki/log.md` only for successful changes. Preserve its prior bytes. Never log proposals, inspections, aborted work or no-ops.
+5. Verify the boundary, source anchors, links, attachments and intended result. On unexpected changes, stop and report exact differences. Do not silently restore files or expand permissions.

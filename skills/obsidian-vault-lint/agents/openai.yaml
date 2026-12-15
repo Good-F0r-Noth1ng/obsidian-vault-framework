@@ -1,4 +1,4 @@
 interface:
   display_name: "Obsidian Vault Lint"
-  short_description: "Read-only audit of vault structure, links, and evidence."
-  default_prompt: "Use $obsidian-vault-lint to audit this vault without changing files."
+  short_description: "Audit vault structure and knowledge quality"
+  default_prompt: "Use $obsidian-vault-lint to inspect the requested scope, separate defects from pending checks and synthesis candidates, and propose precisely scoped maintenance."

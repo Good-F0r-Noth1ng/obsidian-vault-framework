@@ -1,21 +1,49 @@
 ---
 name: obsidian-derived-import
-description: Import readable, processed, OCR, extracted, or preview artifacts into a governed Obsidian vault derived/ area after they are matched to one raw/ source. Use when the user provides artifacts prepared outside the vault.
+description: Import existing processed artifact sets into derived/ after matching them to raw sources and validating package integrity.
 ---
 
 # Obsidian Derived Import
 
-1. Locate the vault root and read `AGENTS.md`, `wiki/index.md`, and the relevant `raw/` layout.
-2. Match every candidate artifact to exactly one raw source using paths, names, metadata, or content identifiers. Mark uncertain matches for manual confirmation.
-3. Mirror the raw source's relative category under `derived/` when practical. Treat derived content as rebuildable, not authoritative.
-4. Show the exact source-artifact mapping, targets, collision policy, and expected package files. Do not copy yet.
-5. Ask for explicit confirmation.
-6. After confirmation, copy only the approved artifacts. Verify the reported scope and preserve the raw source unchanged.
-7. Report what was imported, what remained uncertain, and any limitations of the readable representation.
+Copy already generated OCR, Markdown, previews, images, or extraction packages into `derived/` after identifying exactly one raw source. This skill does not create the artifacts it imports.
+
+## Inputs And Vault
+
+- Require `processed_path` and a vault root. Infer the current directory when it contains `AGENTS.md`, `raw/`, and `derived/`; ask only when a required path remains unresolved.
+- Read `AGENTS.md` and inspect `raw/` and `derived/` layout. `wiki/index.md` is not required for a derived import.
+- Scan processed artifacts read-only. Do not convert, OCR, execute MATLAB, run simulation, extract content, or normalize metadata during classification.
 
 ## Boundaries
 
-- Never modify `raw/`.
-- Do not create Wiki notes or update `wiki/index.md` or `wiki/log.md`.
-- Do not fabricate missing metadata or infer a source mapping as certain.
-- Do not generate conversions, OCR, or exports unless that was separately requested and approved.
+- Write only to `derived/`; copy rather than move; preserve artifact names.
+- Do not import raw sources or write Wiki pages.
+- Do not overwrite unless the user confirmed an exact conflict policy.
+- Preserve an existing `metadata.md` byte-for-byte. If its source identity conflicts or needs repair, stop that item and propose a separate metadata repair.
+- A missing `metadata.md` may be created only when exactly one raw source is verified and the plan explicitly includes that new file.
+- Show the exact import plan before copying and obtain confirmation unless that unchanged plan is already confirmed in the current task.
+
+## Match And Plan
+
+Read [references/import-workflow.md](references/import-workflow.md) for raw-source matching, target mapping, metadata classification, plan fields, copy verification, and reporting.
+
+For a package declaring `artifact_type: simulink-model` or `generated_by: obsidian-simulink-extract`, also read [references/simulink-package-v1.md](references/simulink-package-v1.md) and run:
+
+```powershell
+scripts/validate-simulink-package.ps1 -PackagePath <processed-package> -VaultRoot <vault-root>
+```
+
+Follow the linked import decision, including `BlockImport` and pending checks. If the sibling `obsidian-simulink-extract` skill or Python with PyYAML is unavailable, mark that package unverified and block its import. Continue unrelated ordinary packages. Never run or repair the model here.
+
+## Verify
+
+After copying a confirmed artifact tree and before creating missing metadata, run:
+
+```powershell
+scripts/verify-tree-copy.ps1 -VaultRoot <vault-root> -SourceRoot <source> -TargetRoot <target> -HashMode All
+```
+
+Require `Pass: true`. Use `Critical` only when the user accepts the weaker result for an unusually large package. A failed verification blocks metadata creation and downstream ingest advice for that item.
+
+## Completion
+
+Continue a confirmed import through copy, tree verification, allowed metadata creation, package validation, and final classification. Finish only when each confirmed item is verified, failed, skipped, conflicting, blocked by contract, or awaiting a specific source-identity decision.

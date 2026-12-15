@@ -1,0 +1,4 @@
+interface:
+  display_name: "Obsidian Simulink Extract"
+  short_description: "Extract readable static Simulink structure"
+  default_prompt: "Use $obsidian-simulink-extract to produce and verify a static processed package for this model; run simulation only if I separately request and confirm a scenario."

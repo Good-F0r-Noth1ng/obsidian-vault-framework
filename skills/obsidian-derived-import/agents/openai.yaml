@@ -1,4 +1,4 @@
 interface:
   display_name: "Obsidian Derived Import"
-  short_description: "Import readable artifacts linked to original vault sources."
-  default_prompt: "Use $obsidian-derived-import to plan a derived-artifact import."
+  short_description: "Import matched artifacts into derived"
+  default_prompt: "Use $obsidian-derived-import to plan and complete a verified import of existing processed artifacts into derived/."

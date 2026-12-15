@@ -1,21 +1,37 @@
 ---
 name: obsidian-raw-import
-description: Safely import external documents, datasets, media, models, and web captures into a governed Obsidian vault raw/ area. Use when the user wants to preserve external source material before deriving or writing notes.
+description: Import external source files into a governed Obsidian raw/ layer with copy-fidelity verification.
 ---
 
 # Obsidian Raw Import
 
-1. Locate the vault root. Require `AGENTS.md`, `raw/`, and `wiki/`; read the local policy and `wiki/index.md`.
-2. Inspect only the user-selected sources. Preserve the original filename and bytes.
-3. Classify each source into an existing `raw/` type folder. Propose a new category only when no existing category fits.
-4. Show a plan containing each source path, target path, collision policy, and any uncertain classification. Do not copy yet.
-5. Ask for explicit confirmation of that exact plan.
-6. After confirmation, copy only the listed files into `raw/`. Verify byte length and SHA-256 for every source-target pair.
-7. Report the verified imports and whether each item may benefit from a separate `derived/` workflow. Do not generate derived artifacts or Wiki notes in this skill.
+Import external source files into `raw/` without changing their names or contents. This skill stops after verified import and derived triage; it does not create knowledge pages.
+
+## Inputs And Vault
+
+- Require the external `source_path` and a valid vault root. Infer the current directory when it contains `AGENTS.md` and `raw/`; ask only when a required path cannot be resolved safely.
+- Read the vault `AGENTS.md` and inspect existing `raw/` first-level folders. Read `wiki/index.md` only when the requested import genuinely depends on a Wiki routing decision.
+- Scan source files read-only. Use names, parent folders, metadata, and cheaply readable titles or headings. Mark uncertain classification as `needs review`.
 
 ## Boundaries
 
-- Do not modify, rename, move, or delete existing `raw/` files.
-- Do not overwrite a collision unless the confirmed plan explicitly names the target and policy.
-- Do not create `derived/` artifacts, edit `wiki/`, or update logs during this workflow.
-- Stop for ambiguous source ownership, destination, or rights concerns.
+- Copy into `raw/` only. Never move, rename, overwrite, summarize, ingest, or modify source files.
+- Use the existing material-type layout. Propose a missing target folder in the plan before creating it.
+- A source-selection or classification decision does not authorize copying. Show the concrete import plan and obtain confirmation unless the exact unchanged plan was already confirmed in this task.
+- Skip name conflicts and uncertain items unless the user supplies an explicit policy or target.
+
+## Workflow Router
+
+For classification, plan fields, confirmed copy, conflict handling, and post-import derived triage, read [references/import-workflow.md](references/import-workflow.md).
+
+After copying each file, run:
+
+```powershell
+scripts/verify-copy-fidelity.ps1 -VaultRoot <vault-root> -SourcePath <source> -TargetPath <target>
+```
+
+Require `Pass: true`, matching length, and matching SHA-256. If verification fails, report it and stop work on that file; do not delete, overwrite, or recopy automatically.
+
+## Completion
+
+For a confirmed plan, continue through copy, fidelity verification, conflict reporting, and derived triage. Finish only when every confirmed item is recorded as verified, failed, skipped, conflicting, or awaiting a specific user decision. Do not stop after preparing commands or after the first successful copy.

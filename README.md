@@ -1,50 +1,80 @@
 # Obsidian Vault Framework
 
-[English](README.md) | [简体中文](README.zh-CN.md)
+[English](README.md) · [简体中文](README.zh-CN.md)
 
-A reusable, source-aware Obsidian vault template for long-term learning, research, and project knowledge.
+An Obsidian starter vault for learning, research and projects. Follow a claim from a note back to its source, distinguish a proposed test from an observed result, and keep one detailed account of each finding.
 
-## What this repository provides
+## Start with one source
 
-- A staged `raw/` -> `derived/` -> `wiki/` knowledge workflow.
-- A concise vault governance file (`AGENTS.md`).
-- Reusable page templates and a minimal navigation structure.
-- Four optional Codex skills for importing, ingesting, and auditing a governed vault.
+1. Make a separate private copy of the framework and open its root as a vault in Obsidian. Keep the public checkout free of personal content.
+2. Read [AGENTS.md](AGENTS.md). Put unclassified captures in `inbox/` if useful. Preserve original files under `raw/` and verify each imported copy.
+3. Read the original directly when practical. For scans or complex layouts, import a matched reading aid into `derived/` after separate preparation. Conversion is optional.
+4. Choose a [template](docs/architecture.md#page-and-template-guide) and write only what the evidence supports. Link the page from the [index](wiki/index.md) or a reachable section index. Append successful changes to the [log](wiki/log.md).
 
-This is a **framework repository**, not a live personal vault. It deliberately contains no copyrighted sources, private notes, data, credentials, or generated OCR artifacts.
+The public starter excludes live content by default. The index and log are tracked exceptions. Review [publishing boundaries](docs/publishing.md) before sharing any changes. Adjust ignore rules separately in a private copy if you intend to version notes.
 
-## Quick start
+## Where knowledge belongs
 
-1. Create a new vault from this directory in Obsidian.
-2. Read `AGENTS.md` before using an AI agent to modify the vault.
-3. Capture unsorted items in `inbox/`, preserve external material in `raw/`, create readable representations in `derived/` only when needed, and curate reusable knowledge in `wiki/`.
-4. Adapt the category folders under `wiki/` to your domain without changing the evidence boundaries.
+| Wiki folder | What to keep there |
+| --- | --- |
+| `01-learning/` | Reusable explanations, methods, derivations and questions |
+| `02-projects/` | Project decisions, preparation and evidence from actual runs, including failures |
+| `03-literature/` | One evolving note per paper or patent application, with actual reading coverage |
+| `04-synthesis/` | Comparisons across sources with conditions, disagreements and limits |
 
-The default `.gitignore` keeps live vault content out of this public framework. In a private derivative vault, revise it deliberately if you want to version personal notes.
+A project can start before a run. Record an experiment only after execution. Keep a short result in the project note or link to a detailed record. Create a synthesis only when requested. Existing vaults may retain local names and routes. See the [architecture and migration guide](docs/architecture.md) for a worked example and the previous nine-folder mapping.
 
-## Layout
+## Optional Codex skills
 
-| Area | Purpose | Default write policy |
-| --- | --- | --- |
-| `inbox/` | Unclassified capture | Mutable |
-| `raw/` | Original source material | Immutable after verified import |
-| `derived/` | Rebuildable readable artifacts tied to `raw/` | Controlled, confirmation-gated |
-| `wiki/` | Curated, source-aware knowledge | Controlled, confirmation-gated |
-| `templates/` | Reusable note templates | Framework-maintained |
-| `docs/` | Architecture and publishing guidance | Framework-maintained |
-| `skills/` | Optional Codex skills | Framework-maintained |
+You can maintain the vault manually. The `skills/` folder contains distribution copies. Cloning this repository alone does not install them. Copy each selected directory intact to one of the [Codex skill locations](https://learn.chatgpt.com/docs/build-skills).
 
-See [docs/architecture.md](docs/architecture.md) for the workflow and [docs/publishing.md](docs/publishing.md) for the publication boundary.
+| Scope | Example destination |
+| --- | --- |
+| Current user | `$HOME/.agents/skills/obsidian-raw-import/` |
+| One repository | `<repository>/.agents/skills/obsidian-raw-import/` |
 
-## Optional skills
+Check for existing versions before copying. Avoid installing duplicate names in both locations. Keep the selected directories together as siblings for model validation. Run each skill's commands relative to its directory. This starter ignores local `.agents/` settings in Git.
 
-The `skills/` directory contains standalone skills. Copy only the skills you need into your Codex skills directory or keep this repository as a project-local reference.
+| Core skill | Task |
+| --- | --- |
+| [obsidian-raw-import](skills/obsidian-raw-import/SKILL.md) | Plan original imports and verify file length and SHA-256 |
+| [obsidian-derived-import](skills/obsidian-derived-import/SKILL.md) | Match existing artifacts to a source and verify the copied tree |
+| [obsidian-ingest-to-wiki](skills/obsidian-ingest-to-wiki/SKILL.md) | Read by source type, confirm exact edits and check write boundaries |
+| [obsidian-vault-lint](skills/obsidian-vault-lint/SKILL.md) | Audit selected pages or the vault and verify separately approved repairs |
 
-- `obsidian-raw-import`
-- `obsidian-derived-import`
-- `obsidian-ingest-to-wiki`
-- `obsidian-vault-lint`
+For example, ask “Use $obsidian-ingest-to-wiki to inspect the selected paper and propose an update to its existing note. Stop before writing.” Saved web clips can be stored, but currently lack a dedicated ingest workflow.
+
+### Optional Simulink extension
+
+[obsidian-simulink-extract](skills/obsidian-simulink-extract/SKILL.md) guides static extraction to a staging directory outside the vault. It provides preflight, source checks and a [shared package validator](skills/obsidian-simulink-extract/references/simulink-package-v1.md). Inspecting model internals requires a MATLAB/Simulink-capable environment. A simulation requires a separately confirmed scenario. A complete package does not establish successful execution.
+
+| Operation | Requirements |
+| --- | --- |
+| Core scripts and Wiki scans | PowerShell. Use PowerShell 7.5+ on Windows for the full set. Ordinary documents require neither Python nor MATLAB. |
+| Declared Simulink package import, reading or scan | Sibling extension, Python 3 and PyYAML visible to `python -I -B`. Checking a package does not launch MATLAB. |
+| Model source protection | PowerShell 7.5+ for the source verifier |
+| Full automated tests | Windows, PowerShell 7.5+, all five skills and the package validator dependencies. Some tests also run Windows PowerShell when available. |
+
+If validation is unavailable, hold the affected import and disclose unverified claims. A Full or Simulink scan encountering a declared package reports failure. Wiki-only scans and ordinary imports remain independent. macOS and Linux have not been verified.
+
+For model packages, check the active Python interpreter in the same terminal.
+
+```powershell
+python -I -B -c "import yaml; print(yaml.__version__)"
+```
+
+[Isolated mode](https://docs.python.org/3/using/cmdline.html#cmdoption-I) ignores user site-packages. If the import fails, activate a dedicated virtual environment with PyYAML installed and repeat the check. Ordinary Wiki scans do not need this step.
+
+### Read-only check
+
+Run from the repository root in PowerShell. For a private vault, point `-VaultRoot` to its root.
+
+```powershell
+./skills/obsidian-vault-lint/scripts/scan-vault-structure.ps1 -VaultRoot . -Scope Wiki -Compact
+```
+
+Check `scan_status` and `findings` separately. A completed scan can contain defects. See [local verification](docs/publishing.md#verify-locally) for tests.
 
 ## License
 
-The framework's original templates, scripts, and skills are released under the [MIT License](LICENSE). Your own sources and notes remain your responsibility and are not licensed by this repository.
+The framework, including all five skills, is available under the [MIT License](LICENSE). Retain the copyright and license notice when redistributing copies or substantial portions. Third-party tools and dependencies retain their own licenses. You remain responsible for the rights to your sources and notes.
