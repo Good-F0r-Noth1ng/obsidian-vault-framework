@@ -31,7 +31,7 @@ When a reliable package exists (for example `derived/papers/<source-file>/`), re
 3. `layout.json` or `block_list.json`
    Use them to support page, paragraph, figure, table, equation, and block anchors when available. If unavailable, use headings in `full.md` and the raw PDF for location checks.
 4. `images/`
-   Use images only when a figure or table supports a specific claim. Do not embed decorative images.
+   Inspect same-source images when they clarify a technical explanation or support a specific claim. Do not embed decorative images.
 5. raw PDF
    Use the raw PDF to verify formulas, figures, page numbers, DOI, bibliography, and OCR-uncertain text. If derived content conflicts with the raw PDF, treat the raw PDF as the final source.
 
@@ -240,6 +240,12 @@ Resolve the literature destination through the [shared routing rules](source-rou
 
 Keep source identity, evidence reconstruction, core claims, formulas, figure/table evidence, author setup and results, reviewer diagnosis, limitations, local comparisons and questions in that main note. One content page does not reduce the reading depth or authorize omission of core evidence.
 
+Do not require figures for a speed read. At broad reading, select figures that help a reader revisit the main argument. At focused or full close reading, actively identify key structures, power and signal paths, control diagrams, algorithm flows, and result figures within the inspected scope. Prefer an inline embed when a verified figure materially helps the reader understand a mechanism or assess evidence. There is no figure quota; skip decorative and duplicate figures, and place a shared figure once near its best use.
+
+For each key figure, decide whether to reuse, crop from the raw PDF, link to the original page, or defer. Compare a proposed embed with the source figure and panel. Reuse it if the relevant structure, arrows, labels, units, axes, legends, and panel relationships are complete and legible. Propose a precise crop if an omission or obvious truncation impairs technical reading and the raw PDF can materially improve it; do not recrop for cosmetic consistency. Do not infer or add missing source markings. Identify each embedded figure or panel and explain what it clarifies or supports. Provide an exact PDF page link near the figure or figure group. Related panels from the same page may share one clearly associated source link.
+
+Judge embed suitability, source and content verification, and the strength of the claim separately. A complete image does not strengthen weak evidence. If the original figure has been verified but a usable embed is unavailable, plan an exact source-page link and retain the supported conclusion. If source evidence is missing, unreadable, conflicting, or insufficient for the claim, qualify the claim or mark the affected point as unverified.
+
 Retain author citation context when needed to understand the paper. Mark a local comparison by the sources and passages actually inspected; do not imply that a cited paper was read when it was not. Link existing learning, literature, synthesis or run notes when useful without modifying them by default.
 
 Do not automatically create or update synthesis, concept, formula, question or experiment pages. Propose only useful later synthesis candidates in the response. A subsequent explicit synthesis uses `synthesis-ingest.md`, its own source checks and exact confirmation; an explicitly confirmed combined task may execute together. Index, log and necessary individually confirmed attachments retain the shared write contract.
@@ -252,7 +258,7 @@ If evidence is missing, retain a clearly bounded `公式线索` or `待验证` i
 
 ## Planning Additions
 
-In the [Wiki write plan](wiki-write-contract.md), report the completed depth and coverage, the source-anchored findings that shape the note, and any remaining source limitation that qualifies them. Keep the detailed evidence matrix in the note unless the user asks to review the analysis before writing. Include a term, formula or figure in the plan when its verification changes the proposed wording or scope.
+In the [Wiki write plan](wiki-write-contract.md), report the completed depth and coverage, the source-anchored findings that shape the note, and any remaining source limitation that qualifies them. Keep the detailed evidence matrix in the note unless the user asks to review the analysis before writing. Include terms and formulas when verification changes the proposed wording or scope. For figures, list planned embeds or crops and any unresolved figure limitations that affect delivery or evidence. Do not maintain a figure ledger for the full paper.
 
 ## Verification Additions
 

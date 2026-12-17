@@ -35,7 +35,7 @@ Complete the selected reading in the current task while the evidence remains acc
 
 Read only the source-specific references needed for the chosen task:
 
-- paper: [references/paper-ingest.md](references/paper-ingest.md)
+- paper: [references/paper-ingest.md](references/paper-ingest.md), including key-figure selection when preparing the main note. If a new PDF crop is needed, use the separate derived workflow and the staged plan in [the write contract](references/wiki-write-contract.md#4-confirmation-and-stage-transition).
 - patent application or grant text: [references/patent-ingest.md](references/patent-ingest.md)
 - project review, project update or recording an actual experiment: [references/project-ingest.md](references/project-ingest.md). Use only the relevant guides below for supporting materials. A local question about one file need not trigger a project review.
 - Simulink structure, package or run evidence: [references/simulation-model-ingest.md](references/simulation-model-ingest.md)

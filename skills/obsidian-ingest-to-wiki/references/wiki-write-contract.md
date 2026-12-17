@@ -38,6 +38,8 @@ Show the smallest concrete plan sufficient to review the action. Add source-type
 
 Use one path/action table. Give each file an exact path, action and purpose. Record the coverage decision for `wiki/index.md` and any relevant lower-level index, the proposed log entry and each required attachment. Note necessary parent directories alongside their files.
 
+For planned figure embeds, identify the source figure or panel where applicable, a source-appropriate anchor (including the exact PDF page for PDF sources), the exact asset path, target note and placement, and evidence use. If a crop is needed, list the separate derived stage and its exact source and output paths, including any required directories. Record any fallback that needs approval, such as an exact source-page link. Skip this addition when no figure-specific action or substantive limitation affects the plan.
+
 Source baselines may include raw, derived, and existing Wiki inputs; all remain read-only except exact planned output files. Preserve the original-source chain. Do not require a candidate inventory or a whole-page maturity score for every task.
 
 For an individual literature task, the content allowlist contains only its main literature note. Maintenance outputs include the log, required attachments and any confirmed index edits. A batch defaults to one main note per paper or patent application. Existing related pages may be linked without modification. List any additional content edit only under an explicit combined or synthesis request.
@@ -62,6 +64,8 @@ If a renamed path, conflicting route or unresolved target would materially chang
 - A subsequent synthesis request starts a separately scoped plan; the user need not invoke this skill by name again. Do not rerun every previous full reading when a targeted evidence check is sufficient.
 - An explicitly requested and confirmed combined literature-plus-synthesis plan can run as one task. Do not force a second approval for an unchanged already authorized synthesis.
 - Re-plan only materially changed actions or evidence scope. Pure inspection, proposals, unsupported-source handling, no-op work and aborted writes do not update index or log.
+- One exact confirmation may cover a separate PDF crop stage followed by Wiki ingest. In the crop stage, compare the output with the original page and verify with before-and-after SHA-256 and path inventories that existing protected files did not change and only the approved files and necessary directories were added. After that stage passes, take a fresh source and Wiki write baseline; keep derived paths out of `-AllowedWikiPaths`. Reusing an existing image does not need a derived stage.
+- Minor crop margins, DPI, or compression adjustments need no new confirmation if the approved figure content, scope and evidence meaning stay the same and the user did not fix those parameters as approval limits. If a crop cannot be delivered but the write boundary is intact, use only an already approved fallback; do not write a broken embed or log the crop as successful. Boundary drift still requires the stop in Failure Handling.
 
 ## 5. Write-Boundary Snapshot
 
@@ -138,6 +142,8 @@ Then verify:
 - omitted backlinks do not cause unauthorized edits;
 - no orphan, ambiguous title, synonym duplicate, or low-value link was introduced;
 - no unrelated source was processed.
+
+For added or changed figures only, check the embed, adjacent caption, panel order where relevant, and the appropriate source anchor or link. Inspect actual display when the client is available; otherwise report static verification separately. Once the key figures in the current reading scope are accounted for and planned outputs and boundaries pass, stop. Do not reopen older notes, related papers, or an entire derived package to improve figure coverage.
 
 Apply the type-specific verification additions from the selected source reference.
 
