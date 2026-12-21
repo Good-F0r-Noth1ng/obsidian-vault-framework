@@ -105,4 +105,6 @@ See [how the three instruction layers work together](docs/architecture.md#cross-
 
 ## License
 
-The framework, including all five skills, is available under the [MIT License](LICENSE). Retain the copyright and license notice when redistributing copies or substantial portions. Third-party tools and dependencies retain their own licenses. You remain responsible for the rights to your sources and notes.
+The framework and the five bundled skills are source-available under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE), identified as `LicenseRef-MITNC-1.0`. It permits commercial use by non-excluded parties; it is not the standard MIT license or a general ban on commercial use. Section 2 defines the Anthropic exclusion and distinguishes independent end users choosing tools for their own purposes.
+
+Keep the complete license with redistributed copies, including a skill copied on its own: each distributed skill directory includes its own `LICENSE`. This change applies from the v0.3.0 release line. Earlier versions made available under MIT (including v0.2.0 and the later pre-change commits) retain their original terms. Third-party tools and dependencies retain their own licenses. Your sources and notes do not automatically take on the framework license. See the [upstream license text](https://github.com/the-shop/mitnc/blob/c60939f/LICENSE).

@@ -101,4 +101,6 @@ Python 的[隔离模式](https://docs.python.org/3/using/cmdline.html#cmdoption-
 
 ## 许可证
 
-本框架及全部五个 Skill 统一采用 [MIT License](LICENSE)。再分发副本或实质性部分时须保留版权和许可声明。第三方工具及依赖遵循各自的许可条款。自行添加的资料和笔记由使用者负责管理授权。
+本框架及随附的五个 Skill 采用源码可见的 [MIT + NO CLAUDE 许可证（MITNC-1.0）](LICENSE)，标识为 `LicenseRef-MITNC-1.0`。它允许未被排除的主体商用，不是标准 MIT，也不是通用的非商业许可证。第 2 条列明了针对 Anthropic 的排除范围，并区分了独立用户为自身目的选择工具的情形。
+
+再分发时保留完整许可文本；单独复制 Skill 目录时也须保留其中的 `LICENSE`。此次换证自 v0.3.0 系列起生效，已按 MIT 许可发布的旧版（包括 v0.2.0 以及其后换证前的提交）仍适用原许可。第三方工具和依赖保留各自的许可。使用者自己的资料与笔记不会自动采用框架许可证。见[上游许可原文](https://github.com/the-shop/mitnc/blob/c60939f/LICENSE)。
