@@ -1,5 +1,7 @@
 ---
 type: learning-note
+preview: ""
+keywords: []
 ---
 
 # {{title}}

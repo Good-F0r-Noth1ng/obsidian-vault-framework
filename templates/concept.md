@@ -1,6 +1,8 @@
 ---
 type: concept
 status: draft
+preview: ""
+keywords: []
 ---
 
 # {{title}}

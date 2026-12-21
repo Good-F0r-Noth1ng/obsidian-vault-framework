@@ -1,0 +1,45 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - '!file.path.endsWith("/index.md")'
+    - '!file.path.endsWith("/log.md")'
+properties:
+  file.name:
+    displayName: Note
+  note.type:
+    displayName: Type
+  note.keywords:
+    displayName: Keywords
+  note.preview:
+    displayName: Preview
+views:
+  - type: table
+    name: Active literature
+    filters:
+      and:
+        - 'file.inFolder("wiki/03-literature")'
+        - 'note.archived != true'
+    order: [file.name, note.type, note.keywords, note.preview]
+  - type: table
+    name: Archived literature
+    filters:
+      or:
+        - and:
+            - 'file.inFolder("wiki/03-literature")'
+            - 'note.archived == true'
+        - and:
+            - 'file.inFolder("archive")'
+            - 'note.type == "source-note"'
+    order: [file.name, note.type, note.keywords, note.preview]
+  - type: table
+    name: Projects and experiments
+    filters: 'file.inFolder("wiki/02-projects")'
+    order: [file.name, note.keywords, note.preview]
+  - type: table
+    name: Learning
+    filters: 'file.inFolder("wiki/01-learning")'
+    order: [file.name, note.keywords, note.preview]
+  - type: table
+    name: Synthesis
+    filters: 'file.inFolder("wiki/04-synthesis")'
+    order: [file.name, note.keywords, note.preview]

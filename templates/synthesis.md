@@ -1,5 +1,7 @@
 ---
 type: synthesis
+preview: ""
+keywords: []
 ---
 
 # {{title}}

@@ -1,5 +1,7 @@
 ---
 type: project
+preview: ""
+keywords: []
 ---
 
 # {{title}}

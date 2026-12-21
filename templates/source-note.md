@@ -2,6 +2,8 @@
 type: source-note
 source_path:
 derived_path:
+preview: ""
+keywords: []
 ---
 
 # {{title}}

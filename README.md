@@ -24,6 +24,12 @@ The public starter excludes live content by default. The index and log are track
 
 A project can start before a run. Record an experiment only after execution. Keep a short result in the project note or link to a detailed record. Create a synthesis only when requested. Existing vaults may retain local names and routes. See the [architecture and migration guide](docs/architecture.md) for a worked example and the previous nine-folder mapping.
 
+## Optional Wiki browser
+
+In a **private practice copy**, enable Obsidian's built-in **Bases** plugin and open [templates/wiki-browser.base](templates/wiki-browser.base). To try it, copy [the fictional source note](examples/tank-level-source.md) to `wiki/03-literature/` and [the learning note](examples/tank-level-learning.md) to `wiki/01-learning/`. In **Active literature** and **Learning**, each example should appear once; a design template or the original in `examples/` should not appear. Do not copy either example into a live collection unless you want it there.
+
+The views use the starter's existing folder routes. The optional `preview` text says what the page covers or concludes; `keywords` is a separate list of useful terms. Older notes with neither field still appear with blank cells. In the literature folder, an optional checkbox `archived: true` selects **Archived literature**; archived files of type `source-note` under `archive/` also appear there. The view does not move files, assign a reading stage or grant write permission. If you use other routes, adapt the filters in your private copy. Without Bases, browse the existing [Wiki index](wiki/index.md) and use the normal workflows.
+
 ## Optional Codex skills
 
 You can maintain the vault manually. The `skills/` folder contains distribution copies. Cloning this repository alone does not install them. Copy each selected directory intact to one of the [Codex skill locations](https://learn.chatgpt.com/docs/build-skills).

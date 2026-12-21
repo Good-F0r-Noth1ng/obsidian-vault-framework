@@ -24,6 +24,12 @@
 
 设计阶段即可建立项目笔记。实际执行后才能形成实验记录，简短结果可留在主笔记，独立记录通过链接关联。仅在明确要求时形成综合页。已有知识库可继续使用原有目录和命名。[架构与迁移指南](docs/architecture.md)提供了完整示例及原九分区映射。
 
+## 可选 Wiki 浏览视图
+
+在**独立的私人练习副本**中启用 Obsidian 核心插件 **Bases（数据库）**，打开 [templates/wiki-browser.base](templates/wiki-browser.base)。把[虚构文献笔记](examples/tank-level-source.md)复制到 `wiki/03-literature/`，把[学习笔记](examples/tank-level-learning.md)复制到 `wiki/01-learning/`，分别切到 **Active literature** 和 **Learning**。每篇示例应在对应视图出现一次，模板和留在 `examples/` 下的原件不会混入。无需向正式库导入演示内容。
+
+视图使用框架现有目录。可选文本属性 `preview` 写速览，可选列表属性 `keywords` 单列关键词；没有这两项的旧笔记仍然显示，相应单元格留空。文献目录中的笔记可设复选属性 `archived: true` 进入 **Archived literature**；已在 `archive/` 下且类型为 `source-note` 的文献也会进入该视图。视图不移动文件，不设置阅读阶段，也不构成写入授权。自定义目录的用户在私人副本中调整筛选条件即可。不启用 Bases 时，仍可从 [Wiki 索引](wiki/index.md)浏览并照常 ingest。
+
 ## 可选 Codex Skills
 
 知识库可以手工维护。`skills/` 用于分发，克隆仓库不会自动安装其中的 Skill。按需复制完整的 Skill 子目录，选择一个 [Codex 支持的安装位置](https://learn.chatgpt.com/docs/build-skills)。
